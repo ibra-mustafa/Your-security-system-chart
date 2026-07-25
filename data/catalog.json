@@ -1,0 +1,212 @@
+{
+  "steps": [
+    {
+      "id": "cameras",
+      "number": 1,
+      "title": "Cameras",
+      "description": "Choose the cameras that fit your home.",
+      "reviewGroupId": "cameras"
+    },
+    {
+      "id": "plan",
+      "number": 2,
+      "title": "Plan",
+      "description": "Choose the protection plan that works for you.",
+      "reviewGroupId": "plan"
+    },
+    {
+      "id": "sensors",
+      "number": 3,
+      "title": "Sensors",
+      "description": "Add sensors to cover the places that matter.",
+      "reviewGroupId": "sensors"
+    },
+    {
+      "id": "extra-protection",
+      "number": 4,
+      "title": "Extra protection",
+      "description": "Complete your system with useful accessories.",
+      "reviewGroupId": "accessories"
+    }
+  ],
+  "products": [
+    {
+      "id": "wyze-cam-v4",
+      "stepId": "cameras",
+      "name": "Wyze Cam v4",
+      "description": "The clearest Wyze Cam ever made.",
+      "image": "/products/wyze-cam-v4-white.webp",
+      "learnMoreUrl": "https://www.wyze.com/products/wyze-cam",
+      "badge": "Save 22%",
+      "regularPriceCents": 3598,
+      "priceCents": 2798,
+      "maxQuantity": 10,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White",
+          "swatch": "#f5f4ef",
+          "image": "/products/wyze-cam-v4-white.webp"
+        },
+        {
+          "id": "grey",
+          "name": "Grey",
+          "swatch": "#7a7a75",
+          "image": "/products/wyze-cam-v4-grey.webp"
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "swatch": "#222321",
+          "image": "/products/wyze-cam-v4-black.webp"
+        }
+      ]
+    },
+    {
+      "id": "wyze-cam-pan-v3",
+      "stepId": "cameras",
+      "name": "Wyze Cam Pan v3",
+      "description": "360° pan and 180° tilt security camera.",
+      "image": "/products/wyze-cam-pan-v3-white.webp",
+      "learnMoreUrl": "https://www.wyze.com/products/wyze-cam-pan",
+      "badge": "Save 12%",
+      "regularPriceCents": 2899,
+      "priceCents": 2399,
+      "maxQuantity": 10,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White",
+          "swatch": "#f5f4ef",
+          "image": "/products/wyze-cam-pan-v3-white.webp"
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "swatch": "#222321",
+          "image": "/products/wyze-cam-pan-v3-black.webp"
+        }
+      ]
+    },
+    {
+      "id": "wyze-cam-floodlight-v2",
+      "stepId": "cameras",
+      "name": "Wyze Cam Floodlight v2",
+      "description": "2K floodlight camera with a 160° wide-angle view for your garage.",
+      "image": "/products/wyze-cam-floodlight-v2-white.webp",
+      "learnMoreUrl": "https://www.wyze.com/products/wyze-cam-floodlight",
+      "badge": "Save 22%",
+      "regularPriceCents": 8998,
+      "priceCents": 6998,
+      "maxQuantity": 10,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White",
+          "swatch": "#f5f4ef",
+          "image": "/products/wyze-cam-floodlight-v2-white.webp"
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "swatch": "#222321",
+          "image": "/products/wyze-cam-floodlight-v2-black.webp"
+        }
+      ]
+    },
+    {
+      "id": "wyze-duo-cam-doorbell",
+      "stepId": "cameras",
+      "name": "Wyze Duo Cam Doorbell",
+      "description": "Two cameras. Two views. Double the porch protection.",
+      "image": "/products/wyze-duo-cam-doorbell.webp",
+      "learnMoreUrl": "https://www.wyze.com/products/wyze-duo-cam-doorbell",
+      "regularPriceCents": 6998,
+      "priceCents": 6998,
+      "maxQuantity": 10
+    },
+    {
+      "id": "wyze-battery-cam-pro",
+      "stepId": "cameras",
+      "name": "Wyze Battery Cam Pro",
+      "description": "Protect anywhere. See everything in 2.5K HDR. No power outlet or electrician needed.",
+      "image": "/products/wyze-battery-cam-pro-white.webp",
+      "learnMoreUrl": "https://www.wyze.com/products/wyze-battery-cam-pro",
+      "regularPriceCents": 8998,
+      "priceCents": 8998,
+      "maxQuantity": 10,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White",
+          "swatch": "#f5f4ef",
+          "image": "/products/wyze-battery-cam-pro-white.webp"
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "swatch": "#222321",
+          "image": "/products/wyze-battery-cam-pro-black.webp"
+        }
+      ]
+    },
+    {
+      "id": "cam-unlimited",
+      "stepId": "plan",
+      "name": "Cam Unlimited",
+      "description": "Unlock smart detections and cloud video history for all your Wyze cameras.",
+      "image": "/products/cam-unlimited.webp",
+      "learnMoreUrl": "https://www.wyze.com/products/cam-unlimited",
+      "badge": "Best value",
+      "regularPriceCents": 1299,
+      "priceCents": 999,
+      "cadence": "month",
+      "maxQuantity": 1,
+      "exclusiveGroup": "monitoring-plan"
+    },
+    {
+      "id": "wyze-sense-motion-sensor",
+      "stepId": "sensors",
+      "name": "Wyze Sense Motion Sensor",
+      "description": "Detect movement throughout a room and receive instant alerts.",
+      "image": "/products/wyze-sense-motion-sensor.webp",
+      "learnMoreUrl": "https://www.wyze.com/products/wyze-sense-motion-sensor-v2",
+      "regularPriceCents": 2999,
+      "priceCents": 2999,
+      "maxQuantity": 10
+    },
+    {
+      "id": "wyze-sense-hub",
+      "stepId": "sensors",
+      "name": "Wyze Sense Hub",
+      "description": "Connect and manage your Wyze Sense security devices.",
+      "image": "/products/wyze-sense-hub.webp",
+      "learnMoreUrl": "https://www.wyze.com/products/wyze-hms-bundle",
+      "badge": "Required",
+      "regularPriceCents": 2992,
+      "priceCents": 0,
+      "maxQuantity": 1
+    },
+    {
+      "id": "wyze-microsd-card-256gb",
+      "stepId": "extra-protection",
+      "name": "Wyze MicroSD Card (256GB)",
+      "description": "Record video locally and continuously on compatible cameras.",
+      "image": "/products/wyze-microsd-card-256gb.webp",
+      "learnMoreUrl": "https://www.wyze.com/products/wyze-128gb-and-32gb-microsdhc-card-class-10",
+      "regularPriceCents": 2098,
+      "priceCents": 2098,
+      "maxQuantity": 10
+    }
+  ],
+  "shipping": {
+    "label": "Shipping",
+    "regularPriceCents": 599,
+    "priceCents": 0
+  },
+  "financing": {
+    "termMonths": 12,
+    "minimumPurchaseCents": 0,
+    "displayMonthlyCents": 1919
+  }
+}
