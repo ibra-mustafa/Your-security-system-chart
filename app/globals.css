@@ -226,6 +226,15 @@ h3 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 }
 
+@media (min-width: 681px) {
+  .product-grid:not(.product-grid--compact)
+    > .product-card:last-child:nth-child(odd) {
+    width: calc((100% - 14px) / 2);
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}
+
 .product-card {
   position: relative;
   display: flex;
