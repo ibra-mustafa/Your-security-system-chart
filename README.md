@@ -187,7 +187,7 @@ Wyze product names, trademarks, outbound product links, and product imagery belo
 
 ## Next steps
 
-1. Deploy the production build and add the live URL and desktop/mobile screenshots here.
+1. Enable public reviewer access after explicit deployment approval and add visual-regression screenshots.
 2. Connect a production catalogue/CMS while retaining schema validation and the local fallback.
 3. Separate recurring and one-time checkout totals and integrate inventory, tax, and payment services.
 4. Add account-backed saved systems with explicit persistence migrations.
