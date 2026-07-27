@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { describe, expect, it } from "vitest";
 
-import { BundleBuilder } from "../app/components/BundleBuilder";
+import { BundleBuilder } from "../app/components/bundle-builder";
 import { buildLineKey } from "../app/lib/bundle-state";
 import {
   BUNDLE_STORAGE_KEY,

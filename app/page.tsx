@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BundleBuilder } from "./components/BundleBuilder";
+import { BundleBuilder } from "./components/bundle-builder";
 
 export const metadata: Metadata = {
   title: "Build your security system",

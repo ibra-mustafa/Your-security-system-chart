@@ -49,7 +49,10 @@ The app uses React 19 and strict TypeScript in a Next-compatible app structure, 
 | `app/lib/catalog.ts` | Zod schemas, runtime validation, ordering, and catalogue queries |
 | `app/lib/bundle-state.ts` | Reducer, normalization, review selectors, and pricing calculations |
 | `app/lib/persistence.ts` | Versioned serialization, validation, and browser storage |
-| `app/components/BundleBuilder.tsx` | Accessible UI composition and user interaction |
+| `app/components/bundle-builder/BundleBuilderContainer.tsx` | Client boundary that connects the controller to the view |
+| `app/components/bundle-builder/useBundleBuilderController.ts` | Reducer orchestration, persistence, browser effects, and semantic UI actions |
+| `app/components/bundle-builder/view-model.ts` | Pure projection from domain state to render-ready UI data |
+| `app/components/bundle-builder/presentation/` | Prop-driven, accessible visual components and motion |
 | `app/api/catalog/route.ts` | Read-only JSON catalogue endpoint |
 | `tests/` | Domain and React integration/accessibility coverage |
 | `e2e/` | Desktop and mobile browser flows |
@@ -65,6 +68,13 @@ The reducer state is intentionally small:
 ```
 
 Review groups, line totals, savings, financing, and selection counts are selectors derived from that state. They are not stored separately, which prevents the product cards and review from drifting out of sync.
+
+The UI follows a container/presenter pattern. The controller is the only layer
+that knows reducer action names or browser APIs. A pure view-model function
+adapts domain state for rendering, and presentation components emit semantic
+events through explicit callbacks. This one-way dependency flow keeps state
+transitions centralized while allowing each visual section to be tested in
+isolation.
 
 ### Variant keys
 
