@@ -7,7 +7,6 @@ import {
   Camera,
   Check,
   ChevronDown,
-  ChevronUp,
   Grid3X3,
   Minus,
   Plus,
@@ -19,6 +18,14 @@ import {
   Truck,
 } from "lucide-react";
 import {
+  AnimatePresence,
+  LayoutGroup,
+  MotionConfig,
+  motion,
+  useIsPresent,
+} from "motion/react";
+import {
+  type CSSProperties,
   type Dispatch,
   type ReactNode,
   useEffect,
@@ -52,6 +59,8 @@ const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
 });
+
+const motionEase = [0.22, 1, 0.36, 1] as const;
 
 const stepTitles: Record<StepId, string> = {
   cameras: "Choose your cameras",
@@ -201,10 +210,12 @@ function ProductCard({
   product,
   state,
   dispatch,
+  motionIndex,
 }: {
   product: Product;
   state: BundleState;
   dispatch: Dispatch<BundleAction>;
+  motionIndex: number;
 }) {
   const activeVariant = getActiveVariant(state, product);
   const variantId = activeVariant?.id;
@@ -220,17 +231,31 @@ function ProductCard({
 
   return (
     <article
+      style={
+        {
+          "--motion-delay": `${Math.min(motionIndex, 5) * 45 + 70}ms`,
+        } as CSSProperties
+      }
       className={`product-card${
         aggregateQuantity > 0 ? " product-card--selected" : ""
       }`}
     >
       {product.badge ? <span className="discount-badge">{product.badge}</span> : null}
-      {aggregateQuantity > 0 ? (
-        <span className="selected-mark">
-          <Check aria-hidden="true" />
-          <span className="sr-only">Selected</span>
-        </span>
-      ) : null}
+      <AnimatePresence initial={false}>
+        {aggregateQuantity > 0 ? (
+          <motion.span
+            key="selected"
+            className="selected-mark"
+            initial={{ opacity: 0, scale: 0.45, rotate: -25 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            exit={{ opacity: 0, scale: 0.55, rotate: 18 }}
+            transition={{ duration: 0.2, ease: motionEase }}
+          >
+            <Check aria-hidden="true" />
+            <span className="sr-only">Selected</span>
+          </motion.span>
+        ) : null}
+      </AnimatePresence>
       <div className="product-card__content">
         <div className="product-image-wrap">
           <img
@@ -329,51 +354,63 @@ function StepSection({
         </span>
         <span className="step-state">
           {selectedCount > 0 ? (
-            <span>
+            <motion.span
+              key={selectedCount}
+              initial={{ opacity: 0.45, y: 3, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.24, ease: motionEase }}
+            >
               {selectedCount} selected
               <span className="sr-only"> in this step</span>
-            </span>
+            </motion.span>
           ) : null}
-          {isOpen ? (
-            <ChevronUp aria-hidden="true" />
-          ) : (
+          <span className="step-chevron" aria-hidden="true">
             <ChevronDown aria-hidden="true" />
-          )}
+          </span>
         </span>
       </button>
 
-      {isOpen ? (
-        <div id={`step-panel-${step.id}`} className="step-panel">
-          <p className="step-description">{step.description}</p>
-          <div
-            className={`product-grid${
-              products.length < 3 ? " product-grid--compact" : ""
-            }`}
-          >
-            {products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                state={state}
-                dispatch={dispatch}
-              />
-            ))}
-          </div>
-          {nextStep ? (
-            <button
-              type="button"
-              className="next-button"
-              onClick={() => dispatch({ type: "next-step" })}
+      <div
+        id={`step-panel-${step.id}`}
+        className="step-panel-motion"
+        data-motion-state={isOpen ? "open" : "closed"}
+        aria-hidden={!isOpen}
+        inert={isOpen ? undefined : true}
+      >
+        <div className="step-panel-clip">
+          <div className="step-panel">
+            <p className="step-description">{step.description}</p>
+            <div
+              className={`product-grid${
+                products.length < 3 ? " product-grid--compact" : ""
+              }`}
             >
-              Next: {stepTitles[nextStep.id]}
-            </button>
-          ) : (
-            <a className="next-button" href="#review">
-              Review your system
-            </a>
-          )}
+              {products.map((product, index) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  state={state}
+                  dispatch={dispatch}
+                  motionIndex={index}
+                />
+              ))}
+            </div>
+            {nextStep ? (
+              <button
+                type="button"
+                className="next-button"
+                onClick={() => dispatch({ type: "next-step" })}
+              >
+                Next: {stepTitles[nextStep.id]}
+              </button>
+            ) : (
+              <a className="next-button" href="#review">
+                Review your system
+              </a>
+            )}
+          </div>
         </div>
-      ) : null}
+      </div>
     </section>
   );
 }
@@ -385,12 +422,33 @@ function ReviewProductLine({
   line: ReviewLine;
   dispatch: Dispatch<BundleAction>;
 }) {
+  const isPresent = useIsPresent();
   const product = catalog.products.find(
     (candidate) => candidate.id === line.productId,
   );
 
   return (
-    <li className="review-line">
+    <motion.li
+      layout="position"
+      className="review-line"
+      data-line-key={line.key}
+      data-motion-state={isPresent ? "present" : "exiting"}
+      aria-hidden={isPresent ? undefined : true}
+      inert={isPresent ? undefined : true}
+      initial={{ opacity: 0, y: 9, scale: 0.985 }}
+      animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      exit={{ opacity: 0, x: 12, height: 0, scale: 0.985 }}
+      transition={{
+        duration: 0.24,
+        ease: motionEase,
+        layout: {
+          type: "spring",
+          stiffness: 430,
+          damping: 34,
+          mass: 0.72,
+        },
+      }}
+    >
       <div className="review-line__product">
         <span className="review-thumb">
           <img
@@ -436,7 +494,7 @@ function ReviewProductLine({
         ) : null}
         <strong>{formatPrice(line.lineTotalCents, line.cadence)}</strong>
       </div>
-    </li>
+    </motion.li>
   );
 }
 
@@ -469,29 +527,51 @@ function ReviewPanel({
         matters most safe.
       </p>
 
-      <div className="review-groups">
-        {groups.length ? (
-          groups.map((group) => (
-            <section key={group.id} className="review-group">
-              <h3>{group.title}</h3>
-              <ul>
-                {group.lines.map((line) => (
-                  <ReviewProductLine
-                    key={line.key}
-                    line={line}
-                    dispatch={dispatch}
-                  />
-                ))}
-              </ul>
-            </section>
-          ))
-        ) : (
-          <div className="empty-review">
-            <ShoppingCart aria-hidden="true" />
-            <p>Add a product to start building your system.</p>
-          </div>
-        )}
-      </div>
+      <LayoutGroup id="bundle-review">
+        <div className="review-groups">
+          <AnimatePresence initial={false} mode="popLayout">
+            {groups.length ? (
+              groups.map((group) => (
+                <motion.section
+                  layout="position"
+                  key={group.id}
+                  className="review-group"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6, height: 0 }}
+                  transition={{ duration: 0.24, ease: motionEase }}
+                >
+                  <h3>{group.title}</h3>
+                  <motion.ul layout>
+                    <AnimatePresence initial={false} mode="popLayout">
+                      {group.lines.map((line) => (
+                        <ReviewProductLine
+                          key={line.key}
+                          line={line}
+                          dispatch={dispatch}
+                        />
+                      ))}
+                    </AnimatePresence>
+                  </motion.ul>
+                </motion.section>
+              ))
+            ) : (
+              <motion.div
+                key="empty-review"
+                layout
+                className="empty-review"
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.22, ease: motionEase }}
+              >
+                <ShoppingCart aria-hidden="true" />
+                <p>Add a product to start building your system.</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </LayoutGroup>
 
       <div className="shipping-row">
         <span className="shipping-icon">
@@ -529,7 +609,14 @@ function ReviewPanel({
           {pricing.regularTotalCents > pricing.discountedTotalCents ? (
             <del>{formatMoney(pricing.regularTotalCents)}</del>
           ) : null}
-          <strong>{formatMoney(pricing.discountedTotalCents)}</strong>
+          <motion.strong
+            key={pricing.discountedTotalCents}
+            initial={{ opacity: 0.45, y: 6, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.24, ease: motionEase }}
+          >
+            {formatMoney(pricing.discountedTotalCents)}
+          </motion.strong>
         </span>
       </div>
       {pricing.savingsCents > 0 ? (
@@ -552,7 +639,19 @@ function ReviewPanel({
         Reset to the recommended system
       </button>
       <div className="status-region" aria-live="polite" aria-atomic="true">
-        {saveStatus || checkoutStatus}
+        <AnimatePresence initial={false} mode="wait">
+          {saveStatus || checkoutStatus ? (
+            <motion.span
+              key={saveStatus || checkoutStatus}
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18, ease: motionEase }}
+            >
+              {saveStatus || checkoutStatus}
+            </motion.span>
+          ) : null}
+        </AnimatePresence>
       </div>
     </aside>
   );
@@ -592,7 +691,13 @@ export function BundleBuilder() {
       window.requestAnimationFrame(() => {
         const header = stepHeaderRefs.current[current];
         header?.focus({ preventScroll: true });
-        header?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        header?.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "start",
+        });
       });
     }
     previousExpandedStep.current = current;
@@ -625,7 +730,7 @@ export function BundleBuilder() {
   }
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <header className="mobile-welcome">
         <p className="eyebrow">Build your system</p>
         <h1>Let&apos;s get started!</h1>
@@ -662,10 +767,17 @@ export function BundleBuilder() {
       <div className="mobile-total-bar">
         <span>
           <small>System total</small>
-          <strong>{formatMoney(pricing.discountedTotalCents)}</strong>
+          <motion.strong
+            key={pricing.discountedTotalCents}
+            initial={{ opacity: 0.45, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: motionEase }}
+          >
+            {formatMoney(pricing.discountedTotalCents)}
+          </motion.strong>
         </span>
         <a href="#review">View system</a>
       </div>
-    </>
+    </MotionConfig>
   );
 }

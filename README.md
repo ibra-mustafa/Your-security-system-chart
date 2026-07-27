@@ -159,6 +159,9 @@ The design’s aggregate comparison includes the first monthly plan charge along
 - Advancing a step transfers focus to the newly opened accordion header.
 - Quantity controls have contextual accessible names, decorative icons are hidden, and status feedback uses a polite live region.
 - Visible focus styles and `prefers-reduced-motion` support are included.
+- Accordion height/fade transitions, rotating chevrons, staggered product
+  reveals, and review-line enter/exit/reflow animations add polish without
+  changing the interaction model.
 
 Automated axe checks cover detectable accessibility issues in the rendered component. Color contrast is excluded from the jsdom rule run because jsdom has no layout engine, so it should remain part of visual/browser QA rather than being treated as certified by the unit test.
 

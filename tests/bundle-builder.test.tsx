@@ -53,6 +53,28 @@ describe("BundleBuilder", () => {
     expect(within(review).getByText("$187.89")).toBeInTheDocument();
   });
 
+  it("keeps a collapsing panel mounted but removes it from interaction", async () => {
+    const user = userEvent.setup();
+    render(<BundleBuilder />);
+
+    const cameraStep = screen.getByRole("button", {
+      name: /choose your cameras/i,
+    });
+    const panel = document.getElementById("step-panel-cameras");
+
+    expect(panel).not.toBeNull();
+    expect(panel).toHaveAttribute("data-motion-state", "open");
+    expect(panel).not.toHaveAttribute("aria-hidden", "true");
+
+    await user.click(cameraStep);
+
+    expect(cameraStep).toHaveAttribute("aria-expanded", "false");
+    expect(panel).toHaveAttribute("data-motion-state", "closed");
+    expect(panel).toHaveAttribute("aria-hidden", "true");
+    expect(panel).toHaveAttribute("inert");
+    expect(panel).toBeInTheDocument();
+  });
+
   it("keeps card and review quantity controls synchronized", async () => {
     const user = userEvent.setup();
     render(<BundleBuilder />);
@@ -85,6 +107,32 @@ describe("BundleBuilder", () => {
     expect(
       within(review).getByLabelText("White Wyze Cam v4 quantity is 1"),
     ).toBeInTheDocument();
+  });
+
+  it("marks a removed review line as exiting and inaccessible", async () => {
+    const user = userEvent.setup();
+    render(<BundleBuilder />);
+
+    const review = getReview();
+    const lineKey = buildLineKey("wyze-cam-v4", "white");
+    const line = review.querySelector(`[data-line-key="${lineKey}"]`);
+
+    expect(line).toBeInTheDocument();
+
+    await user.click(
+      within(review).getByRole("button", {
+        name: "Decrease White Wyze Cam v4 quantity",
+      }),
+    );
+
+    await waitFor(() => {
+      expect(line).toHaveAttribute("data-motion-state", "exiting");
+    });
+    expect(line).toHaveAttribute("aria-hidden", "true");
+    expect(line).toHaveAttribute("inert");
+    expect(
+      within(review).queryByLabelText("White Wyze Cam v4 quantity is 0"),
+    ).not.toBeInTheDocument();
   });
 
   it("keeps multiple variants independent and counts one distinct product", async () => {

@@ -5,6 +5,7 @@ export default defineConfig({
     environment: "jsdom",
     environmentOptions: {
       jsdom: {
+        pretendToBeVisual: true,
         url: "http://localhost/",
       },
     },

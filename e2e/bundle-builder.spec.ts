@@ -121,3 +121,48 @@ test("uses the intended desktop and mobile layout", async ({
     expect(horizontalOverflow).toBe(false);
   }
 });
+
+test.describe("reduced motion", () => {
+  test("keeps interactions intact while removing decorative delays", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+
+    const cameraStep = page.getByRole("button", {
+      name: /choose your cameras/i,
+    });
+    const cameraPanel = page.locator("#step-panel-cameras");
+
+    await cameraStep.click();
+    await expect(cameraStep).toHaveAttribute("aria-expanded", "false");
+    await expect(cameraPanel).toHaveAttribute("aria-hidden", "true");
+    await expect(cameraPanel).toHaveAttribute("inert", "");
+
+    const maximumDurationMs = await page
+      .locator(".product-card")
+      .first()
+      .evaluate((element) => {
+        const style = getComputedStyle(element);
+        const durations = [
+          ...style.animationDuration.split(","),
+          ...style.animationDelay.split(","),
+          ...style.transitionDuration.split(","),
+          ...style.transitionDelay.split(","),
+        ];
+
+        return Math.max(
+          ...durations.map((value) => {
+            const parsed = Number.parseFloat(value);
+            return value.trim().endsWith("ms") ? parsed : parsed * 1000;
+          }),
+        );
+      });
+
+    expect(maximumDurationMs).toBeLessThanOrEqual(1);
+
+    await cameraStep.click();
+    await expect(cameraStep).toHaveAttribute("aria-expanded", "true");
+    await expect(cameraPanel).not.toHaveAttribute("aria-hidden", "true");
+  });
+});

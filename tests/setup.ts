@@ -9,12 +9,23 @@ Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
   value: () => undefined,
 });
 
-Object.defineProperty(window, "requestAnimationFrame", {
+Object.defineProperty(window, "scrollTo", {
   configurable: true,
-  value: (callback: FrameRequestCallback) => {
-    callback(0);
-    return 0;
-  },
+  value: () => undefined,
+});
+
+Object.defineProperty(window, "matchMedia", {
+  configurable: true,
+  value: (query: string) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    addListener: () => undefined,
+    removeListener: () => undefined,
+    dispatchEvent: () => false,
+  }),
 });
 
 afterEach(() => {
