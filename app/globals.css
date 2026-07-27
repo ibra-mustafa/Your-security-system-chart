@@ -312,7 +312,7 @@ h3 {
   opacity: 1;
   transform: translateY(0) scale(1);
   animation: product-card-enter var(--motion-base) var(--ease-out) backwards;
-  animation-delay: var(--motion-delay, 70ms);
+  animation-delay: calc(var(--motion-index, 0) * 48ms + 70ms);
 }
 
 .product-card--selected {

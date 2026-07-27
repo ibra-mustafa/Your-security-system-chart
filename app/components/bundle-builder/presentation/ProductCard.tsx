@@ -42,7 +42,7 @@ export function ProductCard({
     <article
       style={
         {
-          "--motion-delay": `${Math.min(motionIndex, 5) * 45 + 70}ms`,
+          "--motion-index": Math.min(motionIndex, 5),
         } as CSSProperties
       }
       className={`product-card${
